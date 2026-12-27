@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_outlier_iqr_range",
+  "source_file": "SAS_CODES_FINAL_MUWANI_ROBSON.sas",
+  "source_blob_sha": "12b5f31c3e328d7a4c39c855317ba26d30298166",
+  "source_commit": "69403954d6b04fb53bbd9d1ed8a2645ffb530470",
+  "notes": "Outlier block for monthly revenue: quartile limits with PROC MEANS, the cartesian-product PROC SQL, range flag and Churn*range chi-square. Stand-in data (one outlier row added); libname repointed."
+}

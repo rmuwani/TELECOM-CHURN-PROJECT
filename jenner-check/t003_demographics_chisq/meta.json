@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_demographics_chisq",
+  "source_file": "SAS_CODES_FINAL_MUWANI_ROBSON.sas",
+  "source_blob_sha": "12b5f31c3e328d7a4c39c855317ba26d30298166",
+  "source_commit": "69403954d6b04fb53bbd9d1ed8a2645ffb530470",
+  "notes": "Chi-square tables for income bandwidth, marital status and credit rating, built from the Inc_bandwidth data step. Stand-in data; libname repointed."
+}

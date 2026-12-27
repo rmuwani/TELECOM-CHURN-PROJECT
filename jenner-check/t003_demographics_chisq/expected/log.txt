@@ -1,0 +1,120 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* stand-in for the Telco churn csv read by PROC IMPORT in the original script */
+4          libname MUW ".";
+NOTE: Libref MUW was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_2672eeb95afb45129e92e8b942cf361d
+5
+6          /* stand-in for the Telco Churn csv that PROC IMPORT read from the author's desktop */
+7          data MUW.SAS_PROJECT;
+8            length CustomerID 8 Churn $3 MaritalStatus $3 CreditRating $10 Occupation $8 PrizmCode $8 IncomeGroup 8 NewCellphoneUser $3 NotNewCellphoneUser $3;
+9            input CustomerID Churn $ MonthsInService MonthlyRevenue MonthlyMinutes TotalRecurringCharge DroppedCalls BlockedCalls CurrentEquipmentDays MaritalStatus $ CreditRating $ Occupation $ PrizmCode $ IncomeGroup NewCellphoneUser $ NotNewCellphoneUser $;
+10           datalines;
+41         ;
+42         run;
+
+NOTE: The data set MUW.SAS_PROJECT has 30 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+43
+44         Proc sort data=MUW.SAS_PROJECT  out=MUW.Telcom_data nodupkey;
+45         by CustomerID;
+46         run;
+NOTE: There were 30 observations read from the data set MUW.SAS_PROJECT.
+NOTE: 1 observations with duplicate key values were deleted.
+NOTE: The data set MUW.TELCOM_DATA has 29 observations and 16 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+47
+48         data MUW.Telcom;
+49         set MUW.Telcom_data;
+50         if Churn eq"NA" then delete;
+51         run;
+
+NOTE: There were 29 observations read from the data set MUW.TELCOM_DATA.
+NOTE: The data set MUW.TELCOM has 28 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+52
+53         proc sql;
+54         create table Telco_mcharges as
+55         select *, coalesce (TotalRecurringCharge,46.83) as TotalRecurringCharge_updated
+56         from MUW.Telcom;
+NOTE: Table WORK.TELCO_MCHARGES created, with 28 rows and 17 columns.
+57         run;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+58
+59         data MUW.Telcom_Income;
+60         length Inc_bandwidth $15;
+61         set Telco_mcharges;
+62         	if 0.1< TotalRecurringCharge <25 then Inc_bandwidth ='$0-$24';
+63         	else if	 24<TotalRecurringCharge<50 then Inc_bandwidth ='$25-$49';
+64         	else if	49< TotalRecurringCharge<75 then Inc_bandwidth ='$50-$74';
+65         	else if 74<TotalRecurringCharge<100 then Inc_bandwidth ='$75-$99';
+66         	else if TotalRecurringCharge >99 then Inc_bandwidth='premium';
+67         	run;
+
+NOTE: There were 28 observations read from the data set WORK.TELCO_MCHARGES.
+NOTE: The data set MUW.TELCOM_INCOME has 28 observations and 18 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+68
+69         proc freq data=MUW.Telcom_Income order=data;
+70            tables Churn*Inc_bandwidth / expected cellchi2 norow nocol chisq;
+71            output out=ChiSqData n nmiss pchi lrchi;
+72            /*weight Count;*/
+73            title 'Chi-Square Tests for Inc_bandwidth';
+74         run;
+NOTE: There were 28 observations read from the data set MUW.TELCOM_INCOME.
+NOTE: The data set WORK.CHISQDATA has 1 observations and 8 variables.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+75
+76         proc freq data=MUW.Telcom order=data;
+77            tables Churn*MaritalStatus / expected cellchi2 norow nocol chisq;
+78            output out=ChiSqData n nmiss pchi lrchi;
+79            /*weight Count;*/
+80            title 'Chi-Square Tests for Marital status';
+81         run;
+NOTE: There were 28 observations read from the data set MUW.TELCOM.
+NOTE: The data set WORK.CHISQDATA has 1 observations and 8 variables.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+82
+83         proc freq data=MUW.Telcom order=data;
+84            tables Churn*CreditRating / expected cellchi2 norow nocol chisq;
+85            output out=ChiSqData n nmiss pchi lrchi;
+86            /*weight Count;*/
+87            title 'Chi-Square Tests for Credit Rating';
+88         run;
+NOTE: There were 28 observations read from the data set MUW.TELCOM.
+NOTE: The data set WORK.CHISQDATA has 1 observations and 8 variables.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

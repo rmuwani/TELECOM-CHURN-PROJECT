@@ -1,0 +1,74 @@
+                                                   The Jenner System               07:21 Sunday, December 27, 2026     1
+
+                                                  The MEANS Procedure
+
+                                       Analysis Variable : MonthlyRevenue_updated
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           28           54.32           70.13           16.00          400.00
+                           ------------------------------------------------------------------
+
+                                                   The Jenner System               07:21 Sunday, December 27, 2026     2
+
+                                                                      lower_    upper_
+                                  Obs     Q1       Q3        IQR      limit      limit
+
+                                   1     25.5    58.415    32.915    -73.245    157.16
+
+                                       Chi-Square Tests for monthly revenue range                                      3
+                                                                                   07:21 Sunday, December 27, 2026
+
+                                                   The FREQ Procedure
+
+                                                Table of Churn by range
+
+                                       Churn           range
+
+                                       Frequency      |
+                                       Expected       |
+                                       Cell Chi-Square|
+                                       Percent        |within r|above up|  Total
+                                                      |ange    |per limi|
+                                                      |        |t       |
+                                       ---------------+--------+--------+
+                                       Yes            |     11 |      0 |     11
+                                                      | 10.607 | 0.3929 |
+                                                      | 0.0146 | 0.3929 |
+                                                      |  39.29 |   0.00 |  39.29
+                                       ---------------+--------+--------+
+                                       No             |     16 |      1 |     17
+                                                      | 16.393 | 0.6071 |
+                                                      | 0.0094 | 0.2542 |
+                                                      |  57.14 |   3.57 |  60.71
+                                       ---------------+--------+--------+
+                                       Total                27        1       28
+                                                         96.43     3.57   100.00
+
+                                         Statistics for Table of Churn by range
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     1      0.6710    0.4127
+                                 Likelihood Ratio Chi-Square    1      1.0218    0.3121
+                                 Continuity Adj. Chi-Square     1      0.0000    1.0000
+                                 Mantel-Haenszel Chi-Square     1      0.6471    0.4212
+                                 Phi Coefficient                       0.1548
+                                 Contingency Coefficient               0.1530
+                                 Cramer's V                            0.1548
+
+                                  WARNING: 50% of the cells have expected counts less
+                                           than 5. Chi-Square may not be a valid test.
+
+
+                                           Fisher's Exact Test
+                                           ----------------------------------
+                                           Cell (1,1) Frequency (F)        11
+                                           Left-sided Pr <= F          1.0000
+                                           Right-sided Pr >= F         0.6071
+
+                                           Table Probability (P)       0.6071
+                                           Two-sided Pr <= P           1.0000
+
+                                                    Sample Size = 28
+

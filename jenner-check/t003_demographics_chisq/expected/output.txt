@@ -1,0 +1,138 @@
+                                           Chi-Square Tests for Inc_bandwidth      07:21 Sunday, December 27, 2026     1
+
+                                                   The FREQ Procedure
+
+                                            Table of Churn by Inc_bandwidth
+
+                              Churn           Inc_bandwidth
+
+                              Frequency      |
+                              Expected       |
+                              Cell Chi-Square|
+                              Percent        |$0-$24  |$25-$49 |$75-$99 |$50-$74 |  Total
+                              ---------------+--------+--------+--------+--------+
+                              Yes            |      7 |      4 |      0 |      0 |     11
+                                             |   2.75 | 4.7143 | 0.3929 | 3.1429 |
+                                             | 6.5682 | 0.1082 | 0.3929 | 3.1429 |
+                                             |  25.00 |  14.29 |   0.00 |   0.00 |  39.29
+                              ---------------+--------+--------+--------+--------+
+                              No             |      0 |      8 |      1 |      8 |     17
+                                             |   4.25 | 7.2857 | 0.6071 | 4.8571 |
+                                             |   4.25 |   0.07 | 0.2542 | 2.0336 |
+                                             |   0.00 |  28.57 |   3.57 |  28.57 |  60.71
+                              ---------------+--------+--------+--------+--------+
+                              Total                 7       12        1        8       28
+                                                25.00    42.86     3.57    28.57   100.00
+
+                                     Statistics for Table of Churn by Inc_bandwidth
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     3     16.8200    0.0008
+                                 Likelihood Ratio Chi-Square    3     22.2442    <.0001
+                                 Mantel-Haenszel Chi-Square     1     13.2545    0.0003
+                                 Phi Coefficient                       0.7751
+                                 Contingency Coefficient               0.6126
+                                 Cramer's V                            0.7751
+
+                                  WARNING: 88% of the cells have expected counts less
+                                           than 5. Chi-Square may not be a valid test.
+
+                                                    Sample Size = 28
+
+                                          Chi-Square Tests for Marital status      07:21 Sunday, December 27, 2026     2
+
+                                                   The FREQ Procedure
+
+                                            Table of Churn by MaritalStatus
+
+                                       Churn           MaritalStatus
+
+                                       Frequency      |
+                                       Expected       |
+                                       Cell Chi-Square|
+                                       Percent        |Yes     |No      |  Total
+                                       ---------------+--------+--------+
+                                       Yes            |      1 |     10 |     11
+                                                      | 4.3214 | 6.6786 |
+                                                      | 2.5528 | 1.6518 |
+                                                      |   3.57 |  35.71 |  39.29
+                                       ---------------+--------+--------+
+                                       No             |     10 |      7 |     17
+                                                      | 6.6786 | 10.321 |
+                                                      | 1.6518 | 1.0688 |
+                                                      |  35.71 |  25.00 |  60.71
+                                       ---------------+--------+--------+
+                                       Total                11       17       28
+                                                         39.29    60.71   100.00
+
+                                     Statistics for Table of Churn by MaritalStatus
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     1      6.9253    0.0085
+                                 Likelihood Ratio Chi-Square    1      7.7837    0.0053
+                                 Continuity Adj. Chi-Square     1      4.9972    0.0254
+                                 Mantel-Haenszel Chi-Square     1      6.6780    0.0098
+                                 Phi Coefficient                      -0.4973
+                                 Contingency Coefficient               0.4453
+                                 Cramer's V                           -0.4973
+
+                                  WARNING: 25% of the cells have expected counts less
+                                           than 5. Chi-Square may not be a valid test.
+
+
+                                           Fisher's Exact Test
+                                           ----------------------------------
+                                           Cell (1,1) Frequency (F)         1
+                                           Left-sided Pr <= F          0.0105
+                                           Right-sided Pr >= F         0.9994
+
+                                           Table Probability (P)       0.0100
+                                           Two-sided Pr <= P           0.0161
+
+                                                    Sample Size = 28
+
+                                           Chi-Square Tests for Credit Rating      07:21 Sunday, December 27, 2026     3
+
+                                                   The FREQ Procedure
+
+                                             Table of Churn by CreditRating
+
+                     Churn           CreditRating
+
+                     Frequency      |
+                     Expected       |
+                     Cell Chi-Square|
+                     Percent        |1-Highes|4-Medium|3-Good  |2-High  |5-Low   |6-Lowest|  Total
+                                    |t       |        |        |        |        |        |
+                     ---------------+--------+--------+--------+--------+--------+--------+
+                     Yes            |      1 |      2 |      2 |      0 |      3 |      3 |     11
+                                    | 1.5714 | 1.9643 | 3.1429 | 1.9643 | 1.1786 | 1.1786 |
+                                    | 0.2078 | 0.0006 | 0.4156 | 1.9643 | 2.8149 | 2.8149 |
+                                    |   3.57 |   7.14 |   7.14 |   0.00 |  10.71 |  10.71 |  39.29
+                     ---------------+--------+--------+--------+--------+--------+--------+
+                     No             |      3 |      3 |      6 |      5 |      0 |      0 |     17
+                                    | 2.4286 | 3.0357 | 4.8571 | 3.0357 | 1.8214 | 1.8214 |
+                                    | 0.1345 | 0.0004 | 0.2689 |  1.271 | 1.8214 | 1.8214 |
+                                    |  10.71 |  10.71 |  21.43 |  17.86 |   0.00 |   0.00 |  60.71
+                     ---------------+--------+--------+--------+--------+--------+--------+
+                     Total                 4        5        8        5        3        3       28
+                                       14.29    17.86    28.57    17.86    10.71    10.71   100.00
+
+                                     Statistics for Table of Churn by CreditRating
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     5     13.5358    0.0188
+                                 Likelihood Ratio Chi-Square    5     17.2943    0.0040
+                                 Mantel-Haenszel Chi-Square     1      4.3504    0.0370
+                                 Phi Coefficient                       0.6953
+                                 Contingency Coefficient               0.5709
+                                 Cramer's V                            0.6953
+
+                                  WARNING: 100% of the cells have expected counts less
+                                           than 5. Chi-Square may not be a valid test.
+
+                                                    Sample Size = 28
+
