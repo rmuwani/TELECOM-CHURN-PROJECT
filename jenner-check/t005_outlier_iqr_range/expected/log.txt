@@ -1,0 +1,139 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* stand-in for the Telco churn csv read by PROC IMPORT in the original script */
+4          libname MUW ".";
+NOTE: Libref MUW was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_54d10659e08d439abd185fcad58dd3b8
+5
+6          /* stand-in for the Telco Churn csv that PROC IMPORT read from the author's desktop */
+7          data MUW.SAS_PROJECT;
+8            length CustomerID 8 Churn $3 MaritalStatus $3 CreditRating $10 Occupation $8 PrizmCode $8 IncomeGroup 8 NewCellphoneUser $3 NotNewCellphoneUser $3;
+9            input CustomerID Churn $ MonthsInService MonthlyRevenue MonthlyMinutes TotalRecurringCharge DroppedCalls BlockedCalls CurrentEquipmentDays MaritalStatus $ CreditRating $ Occupation $ PrizmCode $ IncomeGroup NewCellphoneUser $ NotNewCellphoneUser $;
+10           datalines;
+41         ;
+42         run;
+
+NOTE: The data set MUW.SAS_PROJECT has 30 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+43
+44         Proc sort data=MUW.SAS_PROJECT  out=MUW.Telcom_data nodupkey;
+45         by CustomerID;
+46         run;
+NOTE: There were 30 observations read from the data set MUW.SAS_PROJECT.
+NOTE: 1 observations with duplicate key values were deleted.
+NOTE: The data set MUW.TELCOM_DATA has 29 observations and 16 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+47
+48         data MUW.Telcom;
+49         set MUW.Telcom_data;
+50         if Churn eq"NA" then delete;
+51         run;
+
+NOTE: There were 29 observations read from the data set MUW.TELCOM_DATA.
+NOTE: The data set MUW.TELCOM has 28 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+52
+53         proc sql;
+54         create table Telco_revenue as
+55         select *, coalesce (MonthlyRevenue,58.83) as MonthlyRevenue_updated
+56         from MUW.Telcom;
+NOTE: Table WORK.TELCO_REVENUE created, with 28 rows and 17 columns.
+57         run;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+58
+59         proc means data=Telco_revenue maxdec=2;
+60         var MonthlyRevenue_updated;
+61         output out =revenue p25=Q1 p75=Q3 qrange =IQR;
+62         run;
+NOTE: There were 28 observations read from the data set WORK.TELCO_REVENUE.
+NOTE: The data set WORK.REVENUE has 1 observations and 5 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+63
+64         data revenue_01;
+65         set revenue;
+66         lower_limit =Q1-(3*IQR);
+67         upper_limit=Q3+(3*IQR);
+68         drop _TYPE_ _FREQ_;
+69         run;
+
+NOTE: There were 1 observations read from the data set WORK.REVENUE.
+NOTE: The data set WORK.REVENUE_01 has 1 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+70         proc print data=revenue_01; run;
+
+NOTE: There were 1 observations read from the data set WORK.REVENUE_01.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+71
+72         proc sql;
+73         create table revenue_02 as
+74         select A.*,B.*
+75         from Telco_revenue as A, revenue_01 as B
+76         ;
+NOTE: The execution of this query involves performing one or more Cartesian product joins that can not be optimized.
+NOTE: Table WORK.REVENUE_02 created, with 28 rows and 22 columns.
+77         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+78
+79         data revenue_03;
+80         set revenue_02;
+81         if MonthlyRevenue_updated le lower_limit then range ="below lower limit";
+82         else if  MonthlyRevenue_updated ge upper_limit then range ="above upper limit";
+83         else range ="within range"
+84         ;
+85         run;
+
+NOTE: There were 28 observations read from the data set WORK.REVENUE_02.
+NOTE: The data set WORK.REVENUE_03 has 28 observations and 23 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+86
+87         proc freq data=revenue_03 order=data;
+88            tables Churn*range / expected cellchi2 norow nocol chisq;
+89            output out=ChiSqData n nmiss pchi lrchi;
+90            /*weight Count;*/
+91            title 'Chi-Square Tests for monthly revenue range';
+92         run;
+NOTE: There were 28 observations read from the data set WORK.REVENUE_03.
+NOTE: The data set WORK.CHISQDATA has 1 observations and 8 variables.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

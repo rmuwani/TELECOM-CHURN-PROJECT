@@ -1,0 +1,53 @@
+                                                   The Jenner System               07:21 Sunday, December 27, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                                              Variables in Creation Order
+
+   CustomerID Churn MaritalStatus CreditRating Occupation PrizmCode IncomeGroup NewCellphoneUser NotNewCellphoneUser
+   MonthsInService MonthlyRevenue MonthlyMinutes TotalRecurringCharge DroppedCalls BlockedCalls CurrentEquipmentDays
+
+
+                                                    Sort Information
+
+                                           Sortedby                CustomerID
+                                           Validated               YES
+                                           Character Set           ASCII
+                                           Sort Option             NODUPKEY
+
+                                                   The Jenner System               07:21 Sunday, December 27, 2026     2
+
+                                                  The MEANS Procedure
+
+                                          Analysis Variable : MonthsInService
+
+                                N
+                        N    Miss         Minimum            Mean         Std Dev         Maximum
+                       --------------------------------------------------------------------------
+                       28       0       5.0000000      37.4285714      19.0718497      61.0000000
+                       --------------------------------------------------------------------------
+
+                                            Missing month in revenue values        07:21 Sunday, December 27, 2026     3
+
+                                                  The MEANS Procedure
+
+                                           Analysis Variable : MonthlyRevenue
+
+                                N
+                        N    Miss         Minimum            Mean         Std Dev         Maximum
+                       --------------------------------------------------------------------------
+                       27       1           16.00           54.15           71.46          400.00
+                       --------------------------------------------------------------------------
+
+                                            Missing month in revenue values        07:21 Sunday, December 27, 2026     4
+
+                                                  The MEANS Procedure
+
+                                       Analysis Variable : MonthlyRevenue_updated
+
+                                N
+                        N    Miss         Minimum            Mean         Std Dev         Maximum
+                       --------------------------------------------------------------------------
+                       28       0           16.00           54.32           70.13          400.00
+                       --------------------------------------------------------------------------
+

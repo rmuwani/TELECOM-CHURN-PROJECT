@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_churn_clean_and_summary",
+  "source_file": "SAS_CODES_FINAL_MUWANI_ROBSON.sas",
+  "source_blob_sha": "12b5f31c3e328d7a4c39c855317ba26d30298166",
+  "source_commit": "69403954d6b04fb53bbd9d1ed8a2645ffb530470",
+  "notes": "Descriptive checks: PROC CONTENTS, PROC MEANS on MonthsInService/MonthlyRevenue, and the coalesce mean-imputation in PROC SQL. Input is a 30-row stand-in for the Telco churn csv (the author's PROC IMPORT path is on a local desktop); libname repointed to the current directory."
+}

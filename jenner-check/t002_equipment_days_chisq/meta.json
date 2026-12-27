@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_equipment_days_chisq",
+  "source_file": "SAS_CODES_FINAL_MUWANI_ROBSON.sas",
+  "source_blob_sha": "12b5f31c3e328d7a4c39c855317ba26d30298166",
+  "source_commit": "69403954d6b04fb53bbd9d1ed8a2645ffb530470",
+  "notes": "Equipment-days block: delete missing, PROC MEANS, the equip_days format and the Churn*CurrentEquipmentDays chi-square table. Stand-in data; libname repointed."
+}

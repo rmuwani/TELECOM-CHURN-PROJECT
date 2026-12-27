@@ -1,0 +1,126 @@
+                                           customer monthly revenue analysis       07:21 Sunday, December 27, 2026     1
+
+
+                                                  The ANOVA Procedure
+                                                Class Level Information   
+
+                                              Class       Levels  Values  
+                                              --------  --------  --------
+                                              Churn            2  No Yes  
+
+                                         Number of Observations Read        28
+                                         Number of Observations Used        27
+
+                                           Dependent Variable: MonthlyRevenue
+
+                    Source                  DF  Sum of Squares     Mean Square    F Value     Pr > F
+                    --------------------------------------------------------------------------------
+                    Churn                    1      15607.6898      15607.6898       3.33     0.0800
+                    Error                   25     117153.7176       4686.1487
+                    Corrected Total         26     132761.4074
+
+                                   R-Square: 0.1176  Root MSE: 68.4555  Mean: 54.1481
+
+
+                                           Scheffe's Test for MonthlyRevenue
+
+                               Alpha                                          0.05
+                               Error Degrees of Freedom                       25
+                               Error Mean Square                              4686.148706
+                               Critical Value of F                            4.24170
+                               Minimum Significant Difference                 56.1869
+
+                            Comparisons significant at the 0.05 level are indicated by ***.
+
+                                                  Difference
+                                     Churn           Between     Simultaneous 95%
+                                     Comparison        Means     Confidence Limits
+
+                                   No  - Yes       49.7882      -6.3987     105.9752
+                                   Yes - No       -49.7882    -105.9752       6.3987
+
+
+                                            customer dropped calls analysis        07:21 Sunday, December 27, 2026     2
+
+
+                                                  The ANOVA Procedure
+                                                Class Level Information   
+
+                                              Class       Levels  Values  
+                                              --------  --------  --------
+                                              Churn            2  No Yes  
+
+                                         Number of Observations Read        28
+                                         Number of Observations Used        28
+
+                                            Dependent Variable: DroppedCalls
+
+                    Source                  DF  Sum of Squares     Mean Square    F Value     Pr > F
+                    --------------------------------------------------------------------------------
+                    Churn                    1        199.9891        199.9891       2.18     0.1520
+                    Error                   26       2387.0920         91.8112
+                    Corrected Total         27       2587.0811
+
+                                    R-Square: 0.0773  Root MSE: 9.5818  Mean: 3.8679
+
+
+                                            Scheffe's Test for DroppedCalls
+
+                                Alpha                                          0.05
+                                Error Degrees of Freedom                       26
+                                Error Mean Square                              91.811230
+                                Critical Value of F                            4.22520
+                                Minimum Significant Difference                 7.6213
+
+                            Comparisons significant at the 0.05 level are indicated by ***.
+
+                                                  Difference
+                                     Churn           Between     Simultaneous 95%
+                                     Comparison        Means     Confidence Limits
+
+                                   No  - Yes        5.4722      -2.1491      13.0935
+                                   Yes - No        -5.4722     -13.0935       2.1491
+
+
+                                             customer BlockedCalls analysis        07:21 Sunday, December 27, 2026     3
+
+
+                                                  The ANOVA Procedure
+                                                Class Level Information   
+
+                                              Class       Levels  Values  
+                                              --------  --------  --------
+                                              Churn            2  No Yes  
+
+                                         Number of Observations Read        28
+                                         Number of Observations Used        28
+
+                                            Dependent Variable: BlockedCalls
+
+                    Source                  DF  Sum of Squares     Mean Square    F Value     Pr > F
+                    --------------------------------------------------------------------------------
+                    Churn                    1         30.1162         30.1162       2.02     0.1675
+                    Error                   26        388.3906         14.9381
+                    Corrected Total         27        418.5068
+
+                                    R-Square: 0.0720  Root MSE: 3.8650  Mean: 1.2893
+
+
+                                            Scheffe's Test for BlockedCalls
+
+                                Alpha                                          0.05
+                                Error Degrees of Freedom                       26
+                                Error Mean Square                              14.938100
+                                Critical Value of F                            4.22520
+                                Minimum Significant Difference                 3.0742
+
+                            Comparisons significant at the 0.05 level are indicated by ***.
+
+                                                  Difference
+                                     Churn           Between     Simultaneous 95%
+                                     Comparison        Means     Confidence Limits
+
+                                   No  - Yes        2.1235      -0.9507       5.1977
+                                   Yes - No        -2.1235      -5.1977       0.9507
+
+

@@ -1,0 +1,99 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* stand-in for the Telco churn csv read by PROC IMPORT in the original script */
+4          libname MUW ".";
+NOTE: Libref MUW was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_26751b85d02747faa7663d15a31f359a
+5
+6          /* stand-in for the Telco Churn csv that PROC IMPORT read from the author's desktop */
+7          data MUW.SAS_PROJECT;
+8            length CustomerID 8 Churn $3 MaritalStatus $3 CreditRating $10 Occupation $8 PrizmCode $8 IncomeGroup 8 NewCellphoneUser $3 NotNewCellphoneUser $3;
+9            input CustomerID Churn $ MonthsInService MonthlyRevenue MonthlyMinutes TotalRecurringCharge DroppedCalls BlockedCalls CurrentEquipmentDays MaritalStatus $ CreditRating $ Occupation $ PrizmCode $ IncomeGroup NewCellphoneUser $ NotNewCellphoneUser $;
+10           datalines;
+41         ;
+42         run;
+
+NOTE: The data set MUW.SAS_PROJECT has 30 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+43
+44         Proc sort data=MUW.SAS_PROJECT  out=MUW.Telcom_data nodupkey;
+45         by CustomerID;
+46         run;
+NOTE: There were 30 observations read from the data set MUW.SAS_PROJECT.
+NOTE: 1 observations with duplicate key values were deleted.
+NOTE: The data set MUW.TELCOM_DATA has 29 observations and 16 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+47
+48         data MUW.Telcom;
+49         set MUW.Telcom_data;
+50         if Churn eq"NA" then delete;
+51         run;
+
+NOTE: There were 29 observations read from the data set MUW.TELCOM_DATA.
+NOTE: The data set MUW.TELCOM has 28 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+52
+53         PROC CONTENTS DATA=MUW.Telcom_data varnum short;
+54         RUN;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+55
+56         proc means data=MUW.Telcom N NMISS MIN MEAN STD MAX;
+57         var MonthsInService;
+58         run;
+NOTE: There were 28 observations read from the data set MUW.TELCOM.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+59
+60         TITLE "Missing month in revenue values";
+61         proc means data=MUW.Telcom maxdec=2 N NMISS MIN MEAN STD MAX;
+62         var MonthlyRevenue;
+63         run;
+NOTE: There were 28 observations read from the data set MUW.TELCOM.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+64
+65         proc sql;
+66         create table Telco_revenue as
+67         select *, coalesce (MonthlyRevenue,58.83) as MonthlyRevenue_updated
+68         from MUW.Telcom;
+NOTE: Table WORK.TELCO_REVENUE created, with 28 rows and 17 columns.
+69         run;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+70
+71         proc means data=Telco_revenue maxdec=2 N NMISS MIN MEAN STD MAX;
+72         var MonthlyRevenue_updated;
+73         run;
+NOTE: There were 28 observations read from the data set WORK.TELCO_REVENUE.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
